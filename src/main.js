@@ -8,7 +8,7 @@ import {processFormData} from "./lib/utils.js";
 
 import {initTable} from "./components/table.js";
 import {initPagination} from "./components/pagination.js";
-// @todo: подключение
+import {initSorting} from "./components/sorting.js"; // @todo: подключение
 
 
 // Исходные данные используемые в render()
@@ -39,6 +39,7 @@ function render(action) {
     let state = collectState(); // состояние полей из таблицы
     let result = [...data]; // копируем для последующего изменения
     // @todo: использование
+    result = applySorting(result, state, action); // сортировка — ДО пагинации
     result = applyPagination(result, state, action);
 
 
@@ -64,6 +65,11 @@ const applyPagination = initPagination(
         return el;
     }
 );
+
+const applySorting = initSorting([        // массив кнопок, вызывающих сортировку
+    sampleTable.header.elements.sortByDate,
+    sampleTable.header.elements.sortByTotal
+]); // чтобы модуль мог менять их визуальное состояние и сбрасывать соседние
 
 
 const appRoot = document.querySelector('#app');
