@@ -76,7 +76,9 @@ const applySorting = initSorting([        // массив кнопок, вызы
 ]);
 
 const applyFiltering = initFiltering(sampleTable.filter.elements, {    // передаём элементы фильтра
-    searchBySeller: indexes.sellers                                    // для элемента с именем searchBySeller устанавливаем массив продавцов
+    searchByDate: indexes.dates,        // опционально, если захочешь индекс дат
+    searchByCustomer: indexes.customers,
+    searchBySeller: indexes.sellers
 });
 
 

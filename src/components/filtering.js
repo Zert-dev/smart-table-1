@@ -31,10 +31,23 @@ export function initFiltering(elements, indexes) {
             input.value = '';
         }
         if (field in state) {
-            delete state[field];
+                if (action?.name === 'clear') {
+        const field = action.dataset.field;
+        const control = elements[`searchBy${field[0].toUpperCase() + field.slice(1)}`]
+        ?? action.closest('.table-column')?.querySelector(`[name="${field}"]`);
+        if (control) control.value = '';
+        delete state[field];
+    }
         }
     }
             // @todo: #4.5 — отфильтровать данные используя компаратор
+
+            const criteria = {};
+        for (const [name, el] of Object.entries(elements)) {
+            if (!(el instanceof HTMLInputElement && el.type === 'radio') && name in state) {
+                criteria[el.name ?? name] = state[name];   // seller: "Иван Петров"
+            }
+        }
     return data.filter(row => compare(row, state));
 }
 }
