@@ -74,7 +74,7 @@ const applySorting = initSorting([        // массив кнопок, вызы
 ]); // чтобы модуль мог менять их визуальное состояние и сбрасывать соседние
 
 const applyFiltering = initFiltering(sampleTable.filter.elements, {    // передаём элементы фильтра
-    searchBySeller: indexes.sellers                                    // для select с именем searchBySeller — массив продавцов
+    searchBySeller: Object.values(indexes.sellers)                     // для select с именем searchBySeller — массив имён продавцов
 });
 
 
