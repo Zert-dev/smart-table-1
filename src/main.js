@@ -10,6 +10,7 @@ import {initTable} from "./components/table.js";
 import {initPagination} from "./components/pagination.js";
 import {initSorting} from "./components/sorting.js";
 import {initFiltering} from "./components/filtering.js";
+import {initSearching} from "./components/searching.js";
 
 
 // Исходные данные используемые в render()
@@ -40,6 +41,7 @@ function render(action) {
     let state = collectState(); // состояние полей из таблицы
     let result = [...data]; // копируем для последующего изменения
     // @todo: использование
+    result = applySearching(result, state, action); // поиск — ДО фильтрации
     result = applyFiltering(result, state, action); // фильтрация — ДО сортировки
     result = applySorting(result, state, action); // сортировка — ДО пагинации
     result = applyPagination(result, state, action);
@@ -76,6 +78,9 @@ const applySorting = initSorting([        // массив кнопок, вызы
 const applyFiltering = initFiltering(sampleTable.filter.elements, {    // передаём элементы фильтра
     searchBySeller: Object.values(indexes.sellers)                     // для select с именем searchBySeller — массив имён продавцов
 });
+
+// Инициализация поиска: 'search' — имя поля ввода в шаблоне search
+const applySearching = initSearching('search');
 
 
 const appRoot = document.querySelector('#app');
