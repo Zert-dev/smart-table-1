@@ -20,14 +20,15 @@ export function initFiltering(elements, indexes) {
 
     return (data, state, action) => {
         // @todo: #4.2 — обработать очистку поля кнопкой clear
-        if (action?.name === 'clear') {
-            const field = action.dataset.field;
-            // ищем input именно по имени поля, а не "первый попавшийся"
-            const input = action.parentElement.querySelector(`[name="${field}"]`);
-            if (input) input.value = '';
-            // очищаем поле в state: пустое значение компаратор проигнорирует
-            state[field] = '';
-        }
+            if (action?.name === 'clear') {
+                const field = action.dataset.field;
+                const el = action.closest('.filter-item')?.querySelector('input, select');
+                if (el) {
+                    el.value = '';
+                    state[el.name] = '';
+                    if (el.name === 'total') { state.totalFrom = ''; state.totalTo = ''; }
+                }
+            }
 
         // Собираем критерии по ИМЕНИ ПОЛЯ ФОРМЫ (el.name),
         // потому что данные строк называются так же: date, customer, seller, total

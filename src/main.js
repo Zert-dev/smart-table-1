@@ -76,7 +76,7 @@ const applySorting = initSorting([        // массив кнопок, вызы
 ]);
 
 const applyFiltering = initFiltering(sampleTable.filter.elements, {
-    searchBySeller: Object.values(indexes.sellers)
+    seller: indexes.sellers
 });
 
 
