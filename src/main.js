@@ -8,7 +8,8 @@ import {processFormData} from "./lib/utils.js";
 
 import {initTable} from "./components/table.js";
 import {initPagination} from "./components/pagination.js";
-import {initSorting} from "./components/sorting.js"; // @todo: подключение
+import {initSorting} from "./components/sorting.js";
+import {initFiltering} from "./components/filtering.js";
 
 
 // Исходные данные используемые в render()
@@ -39,6 +40,7 @@ function render(action) {
     let state = collectState(); // состояние полей из таблицы
     let result = [...data]; // копируем для последующего изменения
     // @todo: использование
+    result = applyFiltering(result, state, action); // фильтрация — ДО сортировки
     result = applySorting(result, state, action); // сортировка — ДО пагинации
     result = applyPagination(result, state, action);
 
@@ -70,6 +72,10 @@ const applySorting = initSorting([        // массив кнопок, вызы
     sampleTable.header.elements.sortByDate,
     sampleTable.header.elements.sortByTotal
 ]); // чтобы модуль мог менять их визуальное состояние и сбрасывать соседние
+
+const applyFiltering = initFiltering(sampleTable.filter.elements, {    // передаём элементы фильтра
+    searchBySeller: indexes.sellers                                    // для select с именем searchBySeller — массив продавцов
+});
 
 
 const appRoot = document.querySelector('#app');
