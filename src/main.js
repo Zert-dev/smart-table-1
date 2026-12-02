@@ -75,10 +75,8 @@ const applySorting = initSorting([        // массив кнопок, вызы
     sampleTable.header.elements.sortByTotal
 ]);
 
-const applyFiltering = initFiltering(sampleTable.filter.elements, {    // передаём элементы фильтра
-    searchByDate: indexes.dates,        // опционально, если захочешь индекс дат
-    searchByCustomer: indexes.customers,
-    searchBySeller: indexes.sellers
+const applyFiltering = initFiltering(sampleTable.filter.elements, {
+    searchBySeller: Object.values(indexes.sellers)
 });
 
 
